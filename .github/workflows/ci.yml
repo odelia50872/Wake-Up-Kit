@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    name: Source checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reject non-ASCII characters in source files
+        run: |
+          if grep -rnP '[^\x00-\x7F]' \
+              --include='*.ino' --include='*.cpp' --include='*.c' --include='*.h' \
+              --include='*.py' --include='*.ps1' .; then
+            echo "::error::Non-ASCII characters found. Comments and strings must be in English."
+            exit 1
+          fi
+          echo "All source files are ASCII only."
+
+  build:
+    name: Compile sketch (Arduino Uno)
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          sketch-paths: |
+            - ./wake_up_kit
+          libraries: |
+            - name: Servo
+            - name: LiquidCrystal I2C
+          enable-warnings-report: true

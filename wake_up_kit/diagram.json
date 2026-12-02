@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Wake-up Station",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 150, "left": -20, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -130, "left": -20, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-hc-sr04", "id": "sonar1", "top": -110, "left": 360, "attrs": { "distance": "19" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": 40, "left": 440, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 400, "left": 470, "attrs": { "volume": "0.2" } },
+    { "type": "wokwi-rgb-led", "id": "rgb1", "top": 400, "left": 360, "attrs": { "common": "anode" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 500, "left": 300, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 500, "left": 340, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 500, "left": 380, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-pushbutton", "id": "btnAlarm", "top": 420, "left": -60, "attrs": { "color": "red", "label": "Alarm" } },
+    { "type": "wokwi-pushbutton", "id": "btnFill", "top": 420, "left": 60, "attrs": { "color": "blue", "label": "Fill" } },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 410, "left": 180, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd1:GND", "uno:GND.1", "black", [] ],
+    [ "lcd1:VCC", "uno:5V", "red", [] ],
+    [ "lcd1:SDA", "uno:A4", "green", [] ],
+    [ "lcd1:SCL", "uno:A5", "blue", [] ],
+
+    [ "sonar1:VCC", "uno:5V", "red", [] ],
+    [ "sonar1:GND", "uno:GND.1", "black", [] ],
+    [ "sonar1:TRIG", "uno:7", "orange", [] ],
+    [ "sonar1:ECHO", "uno:2", "purple", [] ],
+
+    [ "servo1:V+", "uno:5V", "red", [] ],
+    [ "servo1:GND", "uno:GND.1", "black", [] ],
+    [ "servo1:PWM", "uno:9", "orange", [] ],
+
+    [ "bz1:1", "uno:GND.2", "black", [] ],
+    [ "bz1:2", "uno:8", "yellow", [] ],
+
+    [ "rgb1:COM", "uno:5V", "red", [] ],
+    [ "rgb1:R", "r1:1", "red", [] ],
+    [ "r1:2", "uno:5", "red", [] ],
+    [ "rgb1:G", "r2:1", "green", [] ],
+    [ "r2:2", "uno:6", "green", [] ],
+    [ "rgb1:B", "r3:1", "blue", [] ],
+    [ "r3:2", "uno:11", "blue", [] ],
+
+    [ "btnAlarm:1.l", "uno:3", "red", [] ],
+    [ "btnAlarm:2.l", "uno:GND.3", "black", [] ],
+    [ "btnFill:1.l", "uno:4", "blue", [] ],
+    [ "btnFill:2.l", "uno:GND.3", "black", [] ],
+
+    [ "pot1:GND", "uno:GND.3", "black", [] ],
+    [ "pot1:VCC", "uno:5V", "red", [] ],
+    [ "pot1:SIG", "uno:A0", "green", [] ]
+  ],
+  "dependencies": {}
+}
